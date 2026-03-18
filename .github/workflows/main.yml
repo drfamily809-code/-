@@ -1,0 +1,21 @@
+name: Build Baly App
+on: [push] # سيتم التحويل تلقائياً كلما عدلت الكود
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Set up Python
+        uses: actions/setup-python@v2
+        with:
+          python-version: '3.9'
+      - name: Install Flet
+        run: pip install flet
+      - name: Build APK
+        run: flet build apk # هذا الأمر سيحول كودك لتطبيق أندرويد
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v2
+        with:
+          name: Baly-App-Mohammed
+          path: build/apk/*.apk
